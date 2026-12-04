@@ -4,77 +4,133 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17120f">
-<title>HEAVEN KNOWS v1.01 — Original R&B</title>
+<title>HEAVEN KNOWS v1.02 — Original R&B</title>
 <style>
 :root{--bg:#17120f;--card:#241b17;--cream:#f5eadb;--muted:#bba997;--gold:#d9ad78;--line:#49372c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#513b2b 0%,var(--bg) 58%);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
-main{width:min(920px,92%);margin:auto;padding:42px 0 70px}.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:.28em;color:var(--gold)}
-.hero{text-align:center;padding:68px 12px 48px}.hero h1{font-size:clamp(48px,11vw,100px);letter-spacing:.07em;font-weight:400;margin:18px 0 8px}.hero p{color:var(--muted);font:13px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#513b2b 0%,var(--bg) 58%);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+main{width:min(920px,92%);margin:auto;padding:42px 0 70px}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:.28em;color:var(--gold)}
+.hero{text-align:center;padding:68px 12px 48px}
+.hero h1{font-size:clamp(48px,11vw,100px);letter-spacing:.07em;font-weight:400;margin:18px 0 8px}
+.hero p{color:var(--muted);font:13px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .sunset{height:190px;border-radius:18px;margin:28px auto 0;max-width:680px;position:relative;overflow:hidden;background:linear-gradient(180deg,#35231e,#a66a46 52%,#e5b47e 53%,#5c3b2e 54%,#211916);box-shadow:0 18px 55px #0008}
 .sunset:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#f3d09a;left:calc(50% - 60px);top:35px;filter:blur(1px);box-shadow:0 0 65px 20px #e6ad6b66}
 .sunset:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-60px;height:130px;background:#211916;transform:rotate(-3deg);border-radius:50%}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat,.panel{background:#241b17dd;border:1px solid var(--line);border-radius:15px;padding:20px}.stat span{display:block;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.18em;margin-bottom:9px}.stat strong{font-size:25px;font-weight:400}
-h2{font-size:26px;font-weight:400;margin:0 0 18px}.panel{margin-top:16px}.chords{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.chord{background:#33251e;border:1px solid #604735;border-radius:10px;padding:13px 8px;text-align:center;color:var(--gold);font: bold 14px Arial,sans-serif}
-.section{margin:22px 0}.section h3{font:600 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);margin:0 0 12px}.lyrics{white-space:pre-line;line-height:1.85;font-size:17px;color:#eadccc}.muted{color:var(--muted);font:13px/1.7 Arial,sans-serif}
-button{background:var(--gold);color:#211610;border:0;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.progress{height:5px;background:#594536;border-radius:10px;flex:1;min-width:100px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stat,.panel{background:#241b17dd;border:1px solid var(--line);border-radius:15px;padding:20px}
+.stat span{display:block;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.18em;margin-bottom:9px}
+.stat strong{font-size:25px;font-weight:400}
+h2{font-size:26px;font-weight:400;margin:0 0 18px}
+.panel{margin-top:16px}
+.chords{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.chord{background:#33251e;border:1px solid #604735;border-radius:10px;padding:13px 8px;text-align:center;color:var(--gold);font:bold 14px Arial,sans-serif;cursor:pointer}
+.chord:hover,.lyric-chords button:hover{background:#493326;border-color:var(--gold)}
+.section{margin:22px 0}
+.section h3{font:600 11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);margin:0 0 12px}
+.lyrics{white-space:pre-line;line-height:1.85;font-size:17px;color:#eadccc}
+.muted{color:var(--muted);font:13px/1.7 Arial,sans-serif}
+button{background:var(--gold);color:#211610;border:0;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress{height:5px;background:#594536;border-radius:10px;flex:1;min-width:100px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--gold)}
 footer{text-align:center;color:#8f7867;font:11px Arial,sans-serif;letter-spacing:.12em;margin-top:38px}
-
-.chord-image-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.chord-image-card{background:#33251e;border:1px solid #604735;border-radius:12px;padding:12px 9px;text-align:center;overflow:hidden}
-.chord-image-card strong{display:block;color:var(--gold);font:700 13px Arial,sans-serif;margin-bottom:8px}
-.chord-image-card svg{width:100%;max-width:190px;height:auto;display:block;margin:auto}
-.chord-notes{font:11px Arial,sans-serif;color:var(--muted);margin-top:6px}
 .lyric-chords{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
-.lyric-chords span{background:#493326;border:1px solid #76553d;color:#f0c998;border-radius:7px;padding:6px 9px;font:700 12px Arial,sans-serif}
+.lyric-chords button{background:#493326;border:1px solid #76553d;color:#f0c998;border-radius:7px;padding:6px 9px;font:700 12px Arial,sans-serif}
 .version{display:inline-block;border:1px solid #76553d;color:#f0c998;border-radius:99px;padding:5px 9px;font:10px Arial,sans-serif;letter-spacing:.12em;margin-top:12px}
-@media(max-width:600px){.chord-image-grid{grid-template-columns:repeat(2,1fr)}}
 
-@media(max-width:600px){.grid{grid-template-columns:1fr}.chords{grid-template-columns:repeat(2,1fr)}.hero{padding-top:38px}.panel{padding:17px}}
+/* Chord popup */
+.modal{display:none;position:fixed;inset:0;background:#090706dd;z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#241b17;border:1px solid #76553d;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000b}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h2{margin:0}
+.close{padding:8px 13px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1;padding:10px 8px;background:#493326;color:#f5eadb}
+.tabs button.active{background:var(--gold);color:#211610}
+.diagram{background:#33251e;border:1px solid #604735;border-radius:12px;padding:14px;text-align:center;min-height:180px}
+.diagram svg{width:100%;max-width:330px;height:auto;display:block;margin:8px auto}
+.notes{color:var(--muted);font:12px Arial,sans-serif;line-height:1.6}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.chords{grid-template-columns:repeat(2,1fr)}
+.hero{padding-top:38px}
+.panel{padding:17px}
+}
 </style>
 </head>
 <body>
 <main>
-  <header class="hero">
-    <div class="eyebrow">AN ORIGINAL R&B SONG · VERSION 1.01</div>
-    <h1>HEAVEN<br>KNOWS</h1>
-    <p>A little piece of forever · Neo-Soul / R&B</p>
-    <div class="sunset" role="img" aria-label="Warm abstract sunset artwork"></div>
-  </header>
+<header class="hero">
+<div class="eyebrow">AN ORIGINAL R&B SONG · VERSION 1.02</div>
+<h1>HEAVEN<br>KNOWS</h1>
+<p>A little piece of forever · Neo-Soul / R&B</p>
+<div class="sunset" role="img" aria-label="Warm abstract sunset artwork"></div>
+<span class="version">UPDATE 1.02 · INTERACTIVE CHORDS</span>
+</header>
 
-  <section class="grid" aria-label="Song settings">
-    <div class="stat"><span>KEY / PITCH</span><strong>F Major</strong></div>
-    <div class="stat"><span>TEMPO</span><strong>76 BPM</strong></div>
-    <div class="stat"><span>TIME</span><strong>4/4</strong></div>
-  </section>
+<section class="grid" aria-label="Song settings">
+<div class="stat"><span>KEY / PITCH</span><strong>F Major</strong></div>
+<div class="stat"><span>TEMPO</span><strong>76 BPM</strong></div>
+<div class="stat"><span>TIME</span><strong>4/4</strong></div>
+</section>
 
-  <section class="panel">
-    <h2>Chord progression</h2>
-    <p class="muted">Play softly, let the chords breathe. One chord per bar is a good starting point.</p>
-    <div class="section"><h3>INTRO & VERSE</h3><div class="chords"><div class="chord">Fmaj7</div><div class="chord">Am7</div><div class="chord">Dm9</div><div class="chord">Bbmaj7</div></div></div>
-    <div class="section"><h3>PRE-CHORUS</h3><div class="chords"><div class="chord">Gm7</div><div class="chord">Am7</div><div class="chord">Bbmaj7</div><div class="chord">C7</div></div></div>
-    <div class="section"><h3>CHORUS</h3><div class="chords"><div class="chord">Fmaj7</div><div class="chord">C/E</div><div class="chord">Dm9</div><div class="chord">Bbmaj7</div></div></div>
-    <div class="section"><h3>BRIDGE</h3><div class="chords"><div class="chord">Gm9</div><div class="chord">Am7</div><div class="chord">Bbmaj7</div><div class="chord">C7</div></div></div>
-    <div class="section"><h3>OUTRO</h3><div class="chords"><div class="chord">Fmaj9</div><div class="chord">Am7</div><div class="chord">Dm9</div><div class="chord">Bbmaj7</div></div></div>
-  </section>
+<section class="panel">
+<h2>Chord progression</h2>
+<p class="muted">Tap any chord to open its piano, guitar, and ukulele diagrams.</p>
 
-  <section class="panel">
-    <h2>Chord images</h2>
-    <p class="muted">Piano/Rhodes reference: highlighted keys show the notes in each chord. C4–B5 keyboard range.</p>
-    <div id="chordImages" class="chord-image-grid" aria-label="Piano chord diagrams"></div>
-  </section>
+<div class="section"><h3>INTRO & VERSE</h3><div class="chords">
+<button class="chord" data-chord="Fmaj7">Fmaj7</button><button class="chord" data-chord="Am7">Am7</button><button class="chord" data-chord="Dm9">Dm9</button><button class="chord" data-chord="Bbmaj7">Bbmaj7</button>
+</div></div>
 
-  <section class="panel">
-    <h2>Lyrics</h2>
-    <p class="muted">Chord changes are shown above each lyric section. Repeat the listed progression as you sing.</p>
-    <div class="section"><h3>VERSE 1</h3><div class="lyric-chords"><span>Fmaj7</span><span>Am7</span><span>Dm9</span><span>Bbmaj7</span></div><div class="lyrics">I found a little heaven in your eyes
+<div class="section"><h3>PRE-CHORUS</h3><div class="chords">
+<button class="chord" data-chord="Gm7">Gm7</button><button class="chord" data-chord="Am7">Am7</button><button class="chord" data-chord="Bbmaj7">Bbmaj7</button><button class="chord" data-chord="C7">C7</button>
+</div></div>
+
+<div class="section"><h3>CHORUS</h3><div class="chords">
+<button class="chord" data-chord="Fmaj7">Fmaj7</button><button class="chord" data-chord="C/E">C/E</button><button class="chord" data-chord="Dm9">Dm9</button><button class="chord" data-chord="Bbmaj7">Bbmaj7</button>
+</div></div>
+
+<div class="section"><h3>BRIDGE</h3><div class="chords">
+<button class="chord" data-chord="Gm9">Gm9</button><button class="chord" data-chord="Am7">Am7</button><button class="chord" data-chord="Bbmaj7">Bbmaj7</button><button class="chord" data-chord="C7">C7</button>
+</div></div>
+
+<div class="section"><h3>OUTRO</h3><div class="chords">
+<button class="chord" data-chord="Fmaj9">Fmaj9</button><button class="chord" data-chord="Am7">Am7</button><button class="chord" data-chord="Dm9">Dm9</button><button class="chord" data-chord="Bbmaj7">Bbmaj7</button>
+</div></div>
+</section>
+
+<section class="panel">
+<h2>Lyrics</h2>
+<p class="muted">Tap a chord above any lyric section to see its instrument diagrams.</p>
+
+<div class="section"><h3>VERSE 1</h3>
+<div class="lyric-chords">
+<button data-chord="Fmaj7">Fmaj7</button><button data-chord="Am7">Am7</button><button data-chord="Dm9">Dm9</button><button data-chord="Bbmaj7">Bbmaj7</button>
+</div>
+<div class="lyrics">I found a little heaven in your eyes
 Somewhere between the stars and summertime
 And I don't need a reason to believe
-That every road was leading you to me</div></div>
-    <div class="section"><h3>PRE-CHORUS</h3><div class="lyric-chords"><span>Gm7</span><span>Am7</span><span>Bbmaj7</span><span>C7</span></div><div class="lyrics">And when the world gets cold
+That every road was leading you to me</div>
+</div>
+
+<div class="section"><h3>PRE-CHORUS</h3>
+<div class="lyric-chords">
+<button data-chord="Gm7">Gm7</button><button data-chord="Am7">Am7</button><button data-chord="Bbmaj7">Bbmaj7</button><button data-chord="C7">C7</button>
+</div>
+<div class="lyrics">And when the world gets cold
 I'll be your summer rain
 If I could choose a thousand lives
-I'd find you every time</div></div>
-    <div class="section"><h3>CHORUS</h3><div class="lyric-chords"><span>Fmaj7</span><span>C/E</span><span>Dm9</span><span>Bbmaj7</span></div><div class="lyrics">You're the light that stays when the sun goes down
+I'd find you every time</div>
+</div>
+
+<div class="section"><h3>CHORUS</h3>
+<div class="lyric-chords">
+<button data-chord="Fmaj7">Fmaj7</button><button data-chord="C/E">C/E</button><button data-chord="Dm9">Dm9</button><button data-chord="Bbmaj7">Bbmaj7</button>
+</div>
+<div class="lyrics">You're the light that stays when the sun goes down
 The only beautiful thing in this crowded town
 And if forever has a melody
 I hope it sounds like you and me
@@ -82,80 +138,185 @@ I hope it sounds like you and me
 Oh, darling, don't you ever disappear
 The world makes sense when you are here
 And even when the stars forget to shine
-I'll still call your heart a home of mine</div></div>
-    <div class="section"><h3>VERSE 2</h3><div class="lyric-chords"><span>Fmaj7</span><span>Am7</span><span>Dm9</span><span>Bbmaj7</span></div><div class="lyrics">Your laughter lives inside my favorite songs
+I'll still call your heart a home of mine</div>
+</div>
+
+<div class="section"><h3>VERSE 2</h3>
+<div class="lyric-chords">
+<button data-chord="Fmaj7">Fmaj7</button><button data-chord="Am7">Am7</button><button data-chord="Dm9">Dm9</button><button data-chord="Bbmaj7">Bbmaj7</button>
+</div>
+<div class="lyrics">Your laughter lives inside my favorite songs
 A little piece of peace I've had all along
 And I could spend a lifetime learning you
-Like morning skies that change into blue</div></div>
-    <div class="section"><h3>BRIDGE</h3><div class="lyric-chords"><span>Gm9</span><span>Am7</span><span>Bbmaj7</span><span>C7</span></div><div class="lyrics">If heaven has a window
+Like morning skies that change into blue</div>
+</div>
+
+<div class="section"><h3>BRIDGE</h3>
+<div class="lyric-chords">
+<button data-chord="Gm9">Gm9</button><button data-chord="Am7">Am7</button><button data-chord="Bbmaj7">Bbmaj7</button><button data-chord="C7">C7</button>
+</div>
+<div class="lyrics">If heaven has a window
 I think I've seen it through your face
 And if time could stop for one thing
-I'd let this moment stay</div></div>
-  </section>
+I'd let this moment stay</div>
+</div>
+</section>
 
-  <section class="panel">
-    <h2>Practice tempo</h2>
-    <div class="controls"><button id="toggle">Start metronome</button><strong id="count">76 BPM</strong><div class="progress"><i id="bar"></i></div></div>
-    <p class="muted">A simple 4/4 beat marker to help you practise. This page does not contain a recorded song.</p>
-  </section>
-  <footer>HEAVEN KNOWS · ORIGINAL SONG CONCEPT</footer>
+<section class="panel">
+<h2>Practice tempo</h2>
+<div class="controls">
+<button id="toggle">Start metronome</button>
+<strong id="count">76 BPM</strong>
+<div class="progress"><i id="bar"></i></div>
+</div>
+<p class="muted">A simple 4/4 beat marker to help you practise. This page does not contain a recorded song.</p>
+</section>
+<footer>HEAVEN KNOWS · ORIGINAL SONG CONCEPT</footer>
 </main>
+
+<!-- Interactive chord modal -->
+<div class="modal" id="chordModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card">
+<div class="modal-head">
+<h2 id="modalTitle">Chord</h2>
+<button class="close" id="closeModal">Close ✕</button>
+</div>
+<div class="tabs">
+<button class="active" data-instrument="piano">Piano</button>
+<button data-instrument="guitar">Guitar</button>
+<button data-instrument="ukulele">Ukulele</button>
+</div>
+<div class="diagram" id="diagram"></div>
+<p class="notes" id="chordNotes"></p>
+</div>
+</div>
+
 <script>
+const chords={
+"Fmaj7":{notes:"F · A · C · E",piano:["F","A","C","E"],guitar:["1","3","2","2","1","0"],ukulele:["2","0","1","0"]},
+"Am7":{notes:"A · C · E · G",piano:["A","C","E","G"],guitar:["0","0","2","0","1","0"],ukulele:["0","0","0","0"]},
+"Dm9":{notes:"D · F · A · C · E",piano:["D","F","A","C","E"],guitar:["x","5","3","5","5","5"],ukulele:["2","2","1","3"]},
+"Bbmaj7":{notes:"Bb · D · F · A",piano:["Bb","D","F","A"],guitar:["x","1","3","2","3","1"],ukulele:["2","2","1","3"]},
+"Gm7":{notes:"G · Bb · D · F",piano:["G","Bb","D","F"],guitar:["3","5","3","3","3","3"],ukulele:["1","1","1","1"]},
+"C7":{notes:"C · E · G · Bb",piano:["C","E","G","Bb"],guitar:["x","3","2","3","1","0"],ukulele:["0","0","0","1"]},
+"C/E":{notes:"E bass · C · E · G",piano:["C","E","G"],guitar:["0","3","2","0","1","0"],ukulele:["0","0","0","3"]},
+"Gm9":{notes:"G · Bb · D · F · A",piano:["G","Bb","D","F","A"],guitar:["3","5","3","3","5","3"],ukulele:["3","1","1","1"]},
+"Fmaj9":{notes:"F · A · C · E · G",piano:["F","A","C","E","G"],guitar:["1","0","2","0","0","0"],ukulele:["0","2","0","0"]}
+};
 
-const chordVoicings = [
-  ["Fmaj7", ["F","A","C","E"], "F · A · C · E"],
-  ["Am7", ["A","C","E","G"], "A · C · E · G"],
-  ["Dm9", ["D","F","A","C","E"], "D · F · A · C · E"],
-  ["Bbmaj7", ["Bb","D","F","A"], "Bb · D · F · A"],
-  ["Gm7", ["G","Bb","D","F"], "G · Bb · D · F"],
-  ["C7", ["C","E","G","Bb"], "C · E · G · Bb"],
-  ["C/E", ["C","E","G"], "E bass · C · E · G"],
-  ["Gm9", ["G","Bb","D","F","A"], "G · Bb · D · F · A"],
-  ["Fmaj9", ["F","A","C","E","G"], "F · A · C · E · G"]
-];
-function pianoSvg(active) {
-  const names = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
-  const whiteNames = ["C","D","E","F","G","A","B"];
-  const isActive = n => active.includes(n);
-  let svg = '<svg viewBox="0 0 280 92" role="img" aria-label="Piano keys with chord notes highlighted">';
-  let x=4, whiteW=19, whiteH=70;
-  for(let octave=0; octave<2; octave++){
-    for(const n of whiteNames){
-      const pitch=n;
-      svg += `<rect x="${x}" y="4" width="${whiteW-1}" height="${whiteH}" rx="2" fill="${isActive(pitch)?'#d9ad78':'#f5eadb'}" stroke="#8c7460" stroke-width=".8"/>`;
-      if(isActive(pitch)) svg += `<text x="${x+9}" y="62" text-anchor="middle" font-size="8" fill="#241b17">${pitch}</text>`;
-      x += whiteW;
-    }
-  }
-  const blackPositions = [{x:17,n:"C#"},{x:36,n:"Eb"},{x:74,n:"F#"},{x:93,n:"Ab"},{x:112,n:"Bb"}];
-  for(let octave=0;octave<2;octave++){
-    for(const b of blackPositions){
-      const bx=4+octave*133+b.x;
-      svg += `<rect x="${bx}" y="4" width="11" height="43" rx="2" fill="${isActive(b.n)?'#c78b52':'#211916'}" stroke="#120e0c" stroke-width=".7"/>`;
-    }
-  }
-  svg += '</svg>';
-  return svg;
+function pianoDiagram(notes){
+const whites=["C","D","E","F","G","A","B"];
+let s='<svg viewBox="0 0 280 112" aria-label="Piano chord diagram">';
+let x=4;
+for(let o=0;o<2;o++){
+for(const n of whites){
+const on=notes.includes(n);
+s+=`<rect x="${x}" y="5" width="18" height="82" rx="2" fill="${on?'#d9ad78':'#f5eadb'}" stroke="#8c7460"/>`;
+if(on)s+=`<text x="${x+9}" y="76" text-anchor="middle" font-size="9" fill="#241b17">${n}</text>`;
+x+=19;
+}}
+const blacks=[["C#",17],["Eb",36],["F#",74],["Ab",93],["Bb",112]];
+for(let o=0;o<2;o++){
+for(const [n,p] of blacks){
+const on=notes.includes(n);
+s+=`<rect x="${4+o*133+p}" y="5" width="11" height="48" rx="2" fill="${on?'#c78b52':'#211916'}" stroke="#120e0c"/>`;
+}}
+return s+"</svg>";
 }
-document.getElementById("chordImages").innerHTML = chordVoicings.map(([name,notes,label]) =>
-  `<div class="chord-image-card"><strong>${name}</strong>${pianoSvg(notes)}<div class="chord-notes">${label}</div></div>`
-).join("");
 
-const bpm=76, toggle=document.getElementById('toggle'), count=document.getElementById('count'), bar=document.getElementById('bar');
-let timer=null, beat=0, audio=null;
+function stringDiagram(frets,strings){
+const top=24,bottom=148,left=55,right=220;
+let s='<svg viewBox="0 0 280 175" aria-label="String instrument chord diagram">';
+for(let f=0;f<5;f++){
+let y=top+f*31;
+s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#bba997" stroke-width="1.5"/>`;
+}
+for(let i=0;i<strings;i++){
+let x=left+i*(right-left)/(strings-1);
+s+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="#d9ad78" stroke-width="2"/>`;
+let v=frets[i]||"x";
+s+=`<text x="${x}" y="14" text-anchor="middle" font-size="12" fill="#f5eadb">${v==="x"?"×":v==="0"?"○":""}</text>`;
+if(v!=="x"&&v!=="0"){
+let y=top+(Number(v)-.5)*31;
+s+=`<circle cx="${x}" cy="${y}" r="7" fill="#d9ad78"/>`;
+}
+}
+return s+"</svg>";
+}
+
+let selectedInstrument="piano";
+let selectedChord="Fmaj7";
+
+function renderChord(){
+const c=chords[selectedChord];
+document.getElementById("modalTitle").textContent=selectedChord;
+document.getElementById("chordNotes").textContent="Notes: "+c.notes;
+const d=document.getElementById("diagram");
+
+if(selectedInstrument==="piano"){
+d.innerHTML="<strong>Piano / Rhodes</strong>"+pianoDiagram(c.piano)+"<div class='notes'>Highlighted keys are the chord notes.</div>";
+}else if(selectedInstrument==="guitar"){
+d.innerHTML="<strong>Guitar · Standard tuning (E A D G B E)</strong>"+stringDiagram(c.guitar,6)+"<div class='notes'>Numbers show fret positions. X means mute; O means open string.</div>";
+}else{
+d.innerHTML="<strong>Ukulele · Standard tuning (G C E A)</strong>"+stringDiagram(c.ukulele,4)+"<div class='notes'>Numbers show fret positions. X means mute; O means open string.</div>";
+}
+}
+
+function openChord(name){
+selectedChord=name;
+selectedInstrument="piano";
+document.querySelectorAll("[data-instrument]").forEach(b=>b.classList.toggle("active",b.dataset.instrument==="piano"));
+renderChord();
+document.getElementById("chordModal").classList.add("open");
+}
+
+document.querySelectorAll("[data-chord]").forEach(b=>{
+b.addEventListener("click",()=>openChord(b.dataset.chord));
+});
+
+document.querySelectorAll("[data-instrument]").forEach(b=>{
+b.addEventListener("click",()=>{
+selectedInstrument=b.dataset.instrument;
+document.querySelectorAll("[data-instrument]").forEach(x=>x.classList.toggle("active",x===b));
+renderChord();
+});
+});
+
+document.getElementById("closeModal").addEventListener("click",()=>{
+document.getElementById("chordModal").classList.remove("open");
+});
+
+document.getElementById("chordModal").addEventListener("click",e=>{
+if(e.target.id==="chordModal")e.currentTarget.classList.remove("open");
+});
+
+const bpm=76,toggle=document.getElementById('toggle'),bar=document.getElementById('bar');
+let timer=null,beat=0,audio=null;
+
 function tick(){
-  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
-  const osc=audio.createOscillator(), gain=audio.createGain();
-  osc.frequency.value=beat%4===0?1000:700; gain.gain.setValueAtTime(.0001,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.13,audio.currentTime+.01);
-  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);
-  osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.1);
-  beat++;bar.style.width=((beat%4+1)*25)+'%';
+if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+const osc=audio.createOscillator(),gain=audio.createGain();
+osc.frequency.value=beat%4===0?1000:700;
+gain.gain.setValueAtTime(.0001,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.13,audio.currentTime+.01);
+gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);
+osc.connect(gain);gain.connect(audio.destination);
+osc.start();osc.stop(audio.currentTime+.1);
+beat++;
+bar.style.width=((beat%4+1)*25)+'%';
 }
+
 toggle.addEventListener('click',async()=>{
- if(timer){clearInterval(timer);timer=null;toggle.textContent='Start metronome';bar.style.width='0%';return;}
- audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();
- beat=0;tick();timer=setInterval(tick,60000/bpm);toggle.textContent='Stop metronome';
+if(timer){
+clearInterval(timer);timer=null;
+toggle.textContent='Start metronome';bar.style.width='0%';
+return;
+}
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+await audio.resume();
+beat=0;tick();
+timer=setInterval(tick,60000/bpm);
+toggle.textContent='Stop metronome';
 });
 </script>
 </body>
